@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }} — {{ config.extra.tagline }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <meta property="og:title" content="{% block og_title %}{% if page and page.title %}{{ page.title }} | {{ config.title }}{% elif section and section.title %}{{ section.title }} | {{ config.title }}{% else %}{{ config.title }} — {{ config.extra.tagline }}{% endif %}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{% if page and page.description %}{{ page.description }}{% elif section and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock og_description %}">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ get_url(path='@/_index.md') }}" class="brand" aria-label="KoeNote ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="16" fill="#1d8070"/>
+            <rect x="16" y="14" width="32" height="36" rx="6" fill="#fdfcf8"/>
+            <rect x="23" y="25" width="4" height="14" rx="2" fill="#1d8070"/>
+            <rect x="30" y="20" width="4" height="24" rx="2" fill="#1d8070"/>
+            <rect x="37" y="27" width="4" height="10" rx="2" fill="#1d8070"/>
+          </svg>
+        </span>
+        <span class="brand-name">KoeNote</span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="{{ get_url(path='@/guides/_index.md') }}">使い方</a>
+        <a href="{{ get_url(path='@/faq/_index.md') }}">FAQ</a>
+        <a href="{{ get_url(path='@/releases/_index.md') }}">リリース</a>
+        <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer" class="nav-external">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3.5 2.5H9.5V8.5M9.2 2.8L2.5 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+
+      <a href="{{ get_url(path='@/guides/_index.md') }}" class="mobile-nav-link">使い方</a>
+
+      <div class="header-actions">
+        <a href="{{ config.extra.download_win_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+          無料ダウンロード
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="{{ get_url(path='@/_index.md') }}" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="16" fill="#1d8070"/>
+              <rect x="16" y="14" width="32" height="36" rx="6" fill="#fdfcf8"/>
+              <rect x="23" y="25" width="4" height="14" rx="2" fill="#1d8070"/>
+              <rect x="30" y="20" width="4" height="24" rx="2" fill="#1d8070"/>
+              <rect x="37" y="27" width="4" height="10" rx="2" fill="#1d8070"/>
+            </svg>
+          </span>
+          <span class="brand-name">KoeNote</span>
+        </a>
+        <p class="footer-tagline">{{ config.extra.tagline }}</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>ドキュメント</h3>
+          <ul>
+            <li><a href="{{ get_url(path='@/guides/_index.md') }}">使い方ガイド</a></li>
+            <li><a href="{{ get_url(path='@/faq/_index.md') }}">よくある質問</a></li>
+            <li><a href="{{ get_url(path='@/releases/_index.md') }}">リリース履歴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>プロジェクト</h3>
+          <ul>
+            <li><a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a></li>
+            <li><a href="{{ config.extra.releases_url }}" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="{{ get_url(path='@/privacy.md') }}">プライバシー・ライセンス</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; {{ config.extra.author }} · KoeNote (Open Source)</p>
+    </div>
+  </footer>
+
+  <script src="{{ get_url(path='js/ui.js') }}" defer></script>
+  {% block scripts %}{% endblock scripts %}
+</body>
+</html>

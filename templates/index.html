@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title | default(value=config.title) }} — {{ config.extra.tagline }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+{% block og_title %}{{ section.title | default(value=config.title) }} — {{ config.extra.tagline }}{% endblock og_title %}
+
+{% block content %}
+{% set dl_url = config.extra.download_win_url %}
+{% set dl_label = "Windows 版を無料ダウンロード" %}
+{% set hero_img = section.extra.hero_image | default(value="") %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">Windows 無料デスクトップアプリ · オープンソース</p>
+      <h1 class="hero-title">
+        <span class="phrase">会話を、</span><span class="hero-accent phrase">PC の中だけで</span><br><span class="phrase">文字にする。</span>
+      </h1>
+      <p class="hero-subtitle">
+        {{ section.extra.hero_subtitle | default(value="録音から文字起こしまで、すべて自分の PC で完結する無料デスクトップアプリ。マイク録音だけでなく、Zoom や Teams などのオンライン通話もそのまま記録できます。") }}
+      </p>
+      <div class="hero-cta">
+        <a href="{{ dl_url }}" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          {{ dl_label }}
+        </a>
+        <a href="{{ config.extra.github_url }}" class="hero-text-link" target="_blank" rel="noopener noreferrer">
+          GitHub / リリース一覧 →
+        </a>
+      </div>
+      <p class="hero-meta">{{ config.extra.latest_version }} · {{ config.extra.download_size }} · Windows 10 / 11 · 無料・登録不要</p>
+    </div>
+
+    <div class="hero-visual">
+      {% if hero_img != "" %}
+      <figure class="hero-screenshot-frame">
+        <img src="{{ get_url(path=hero_img) }}" alt="KoeNote のアプリ画面">
+      </figure>
+      {% else %}
+      <div class="proof-panel" aria-label="KoeNote の要点">
+        <div class="proof-panel-top">
+          <span class="proof-status"><span class="proof-dot" aria-hidden="true"></span>LOCAL ONLY</span>
+          <span class="proof-tag">外部送信 0</span>
+        </div>
+
+        <dl class="proof-facts">
+          <div class="proof-fact">
+            <dt>月額・時間制限</dt>
+            <dd><strong>ずっと無料</strong><span>アカウント登録も不要</span></dd>
+          </div>
+          <div class="proof-fact">
+            <dt>対応する音声</dt>
+            <dd><strong>マイク ＋ オンライン通話</strong><span>Zoom / Teams / Meet の相手の声も記録</span></dd>
+          </div>
+          <div class="proof-fact">
+            <dt>必要な環境</dt>
+            <dd><strong>普通のノート PC で OK</strong><span>GPU 不要 · 日本語特化モデルなど選択可</span></dd>
+          </div>
+        </dl>
+
+        <div class="proof-sample">
+          <div class="proof-sample-row">
+            <span class="proof-who">相手</span>
+            <span>来週の打ち合わせ、議事録どうしましょうか？</span>
+          </div>
+          <div class="proof-sample-row">
+            <span class="proof-who is-self">自分</span>
+            <span>KoeNote でローカル文字起こししておきます。</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="pillars-band" aria-label="KoeNote の 4 つの特徴">
+  <div class="container">
+    <div class="pillars-grid">
+      <div class="pillar-item">
+        <span class="pillar-num">01</span>
+        <h2>完全ローカル</h2>
+        <p>録音も文字起こしも PC 内で完結。社外秘の会議でも外部サーバーへ送らず安心。</p>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-num">02</span>
+        <h2>ずっと無料</h2>
+        <p>月額課金も分数制限もなし。API キーの取得やアカウント登録も不要です。</p>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-num">03</span>
+        <h2>ノート PC で動く</h2>
+        <p>高価なグラフィックボードは不要。普段使っているノート PC でそのまま動作します。</p>
+      </div>
+      <div class="pillar-item">
+        <span class="pillar-num">04</span>
+        <h2>モデルを選べる</h2>
+        <p>日本語特化の軽量モデルから、多言語対応の高精度モデルまで用途に合わせて切替。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head-left">
+      <h2 class="section-title">できること</h2>
+    </div>
+
+    <div class="editorial-features">
+      <article class="editorial-row">
+        <div class="editorial-lead">
+          <span class="editorial-num">01</span>
+          <h3>完全ローカルで完結。<br>外部送信なし、ずっと無料</h3>
+        </div>
+        <div class="editorial-detail">
+          <p>
+            録音した音声も、文字起こしの処理も、すべてお使いの PC の中だけで完結します。音声データをクラウドへアップロードしないため、社内規定が厳しい会議や守秘義務のある打ち合わせでもそのまま使えます。
+          </p>
+          <ul class="editorial-list">
+            <li>音声・テキストともに自分の PC 内へ保存</li>
+            <li>初回モデル取得後はオフライン環境でも動作</li>
+            <li>オープンソースで無料、利用時間の制限なし</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="editorial-row">
+        <div class="editorial-lead">
+          <span class="editorial-num">02</span>
+          <h3>マイク録音だけでなく、<br>オンライン通話もそのまま記録</h3>
+        </div>
+        <div class="editorial-detail">
+          <p>
+            自分の声の録音はもちろん、Zoom・Microsoft Teams・Google Meet などのオンライン通話にも対応。PC から聞こえる相手の声と、マイクに入る自分の声をそのまままとめて文字起こしできます。
+          </p>
+          <div class="mode-strip">
+            <div class="mode-chip">
+              <strong>通話（自分＋相手）</strong>
+              <span>Zoom / Teams / Meet の会議に</span>
+            </div>
+            <div class="mode-chip">
+              <strong>マイクのみ</strong>
+              <span>対面メモや音声メモに</span>
+            </div>
+            <div class="mode-chip">
+              <strong>PC 音声のみ</strong>
+              <span>動画やウェビナーの記録に</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="editorial-row">
+        <div class="editorial-lead">
+          <span class="editorial-num">03</span>
+          <h3>日本語特化モデルなど、<br>PC に合わせて選べる</h3>
+        </div>
+        <div class="editorial-detail">
+          <p>
+            文字起こしモデルを複数から選べます。日本語特化の軽量モデルから、多言語対応の高精度モデルまで、PC のスペックや目的に合わせて使い分けられます。
+          </p>
+          <div class="model-compare">
+            <div class="model-row">
+              <span class="model-name">軽量・バランス（Kanaria / Haas-ja）</span>
+              <span class="model-desc">日本語特化・軽快に動作 · モデル約 270〜630MB</span>
+            </div>
+            <div class="model-row">
+              <span class="model-name">高精度・多言語（Cohere 2.0 等）</span>
+              <span class="model-desc">高い精度や多言語に対応 · モデル約 1.2〜2.3GB</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" id="extras">
+  <div class="container">
+    <div class="section-head-left">
+      <p class="section-kicker">MORE</p>
+      <h2 class="section-title">おまけに、こんなこともできます</h2>
+      <p class="section-sub">文字起こしした後の振り返りや整理も、そのまま手元で少し楽になります。</p>
+    </div>
+
+    <div class="extras-grid">
+      <article class="extra-item">
+        <h3>発言を引用して AI へコピー</h3>
+        <p>会話の中から大事な箇所を引用したり訂正メモを添えたりして、ChatGPT や Claude にそのまま貼れる形でコピーできます。</p>
+      </article>
+      <article class="extra-item">
+        <h3>手元の音声ファイルも読み込み</h3>
+        <p>すでに録音済みの MP3 / WAV / M4A ファイルをウィンドウへ落とすだけで文字起こしできます。</p>
+      </article>
+      <article class="extra-item">
+        <h3>倍速での振り返り再生</h3>
+        <p>文字起こしを読みながら、録音音声を 1x〜2x の倍速で聞き返してニュアンスを確認できます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="specs-faq">
+  <div class="container">
+    <div class="section-head-left">
+      <p class="section-kicker">REQUIREMENTS &amp; FAQ</p>
+      <h2 class="section-title">動作環境・よくある質問</h2>
+    </div>
+
+    <div class="specs-faq-grid">
+      <div class="spec-card">
+        <h3>動作環境</h3>
+        <dl class="spec-list">
+          <div class="spec-item">
+            <dt>対応 OS</dt>
+            <dd>{{ config.extra.os_requirement }}</dd>
+          </div>
+          <div class="spec-item">
+            <dt>PC スペック</dt>
+            <dd>一般的なノート PC で動作（GPU 不要）</dd>
+          </div>
+          <div class="spec-item">
+            <dt>メモリ</dt>
+            <dd>{{ config.extra.ram_requirement }}</dd>
+          </div>
+          <div class="spec-item">
+            <dt>空き容量（モデル次第）</dt>
+            <dd>ふつう: 約 1GB 前後 / 高精度: 約 2〜3GB</dd>
+          </div>
+          <div class="spec-item">
+            <dt>macOS 対応</dt>
+            <dd>Apple Silicon 向けに対応予定</dd>
+          </div>
+        </dl>
+        <p class="spec-note">
+          初回起動時に Windows の保護画面（SmartScreen）が出る場合があります。手順は
+          <a href="{{ get_url(path='@/guides/getting-started.md') }}">初回セットアップガイド</a>
+          をご覧ください。
+        </p>
+      </div>
+
+      <div class="faq-excerpt">
+        {% set faq_section = get_section(path="faq/_index.md") %}
+        {% for item in faq_section.pages %}
+        {% if loop.index <= 4 %}
+        <details class="faq-item" {% if loop.first %}open{% endif %}>
+          <summary>{{ item.title }}</summary>
+          <div class="faq-answer prose">
+            {{ item.content | safe }}
+          </div>
+        </details>
+        {% endif %}
+        {% endfor %}
+        <div class="faq-more">
+          <a href="{{ get_url(path='@/faq/_index.md') }}">よくある質問をすべて見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <div class="cta-band-copy">
+      <h2><span class="phrase">まずは、</span><span class="phrase">手元の PC で</span><span class="phrase">試してみてください。</span></h2>
+      <p>アカウント登録も月額課金もありません。初回に音声認識モデル（約 270MB〜）を取得すれば、以降はオフラインで使えます。</p>
+    </div>
+    <div class="cta-actions">
+      <a href="{{ dl_url }}" class="btn btn-light btn-lg" target="_blank" rel="noopener noreferrer">
+        {{ dl_label }}
+      </a>
+      <a href="{{ get_url(path='@/guides/_index.md') }}" class="btn btn-outline-light btn-lg">
+        使い方ガイド
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock content %}

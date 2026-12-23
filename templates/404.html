@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}ページが見つかりません | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="page-body">
+  <div class="container container-narrow" style="text-align: center; padding-top: 60px;">
+    <p class="editorial-num" style="font-size: 1rem;">404 Not Found</p>
+    <h1 class="section-title" style="margin-bottom: 16px;">お探しのページは見つかりませんでした</h1>
+    <p style="color: var(--ink-muted); margin-bottom: 32px;">
+      URL が移動または変更された可能性があります。
+    </p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <a href="{{ get_url(path='@/_index.md') }}" class="btn btn-primary">トップページへ戻る</a>
+      <a href="{{ get_url(path='@/guides/_index.md') }}" class="btn btn-secondary">使い方ガイドを見る</a>
+    </div>
+  </div>
+</section>
+{% endblock content %}

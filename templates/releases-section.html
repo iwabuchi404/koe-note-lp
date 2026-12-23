@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<div class="page-hero">
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="{{ get_url(path='@/_index.md') }}">ホーム</a>
+      <span>/</span>
+      <span>{{ section.title }}</span>
+    </nav>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="page-hero-desc">{{ section.description }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<section class="page-body">
+  <div class="container container-narrow">
+    <div class="release-list">
+      {% for item in section.pages %}
+      <article class="release-card">
+        <div class="release-head">
+          <h2>{{ item.title }}</h2>
+          {% if item.date %}
+            <time class="release-date" datetime="{{ item.date }}">{{ item.date | date(format="%Y-%m-%d") }}</time>
+          {% endif %}
+        </div>
+        <div class="prose">
+          {{ item.content | safe }}
+        </div>
+        <div class="release-downloads">
+          {% if item.extra.download_win_url %}
+          <a href="{{ item.extra.download_win_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+            Windows 版をダウンロード
+          </a>
+          {% endif %}
+          {% if item.extra.download_mac_url %}
+          <a href="{{ item.extra.download_mac_url }}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+            macOS 版をダウンロード
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

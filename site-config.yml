@@ -1,0 +1,159 @@
+site:
+  name: "KoeNote 公式サイト"
+  preview_url: "http://localhost:1111"
+
+media:
+  public_path: "/uploads"
+  upload_dir: "static/uploads"
+
+content_types:
+  home:
+    label: "トップページ（LP）"
+    kind: "pages"
+    folder: "content"
+    fields:
+      - key: "title"
+        label: "ページタイトル"
+        type: "text"
+        required: true
+      - key: "description"
+        label: "説明文"
+        type: "textarea"
+      - key: "extra.hero_title"
+        label: "ヒーロー見出し"
+        type: "text"
+        required: true
+      - key: "extra.hero_subtitle"
+        label: "ヒーローサブコピー"
+        type: "textarea"
+      - key: "extra.hero_image"
+        label: "ヒーロー画面スクリーンショット"
+        type: "image"
+      - key: "_content"
+        label: "補足本文"
+        type: "markdown"
+
+  guides:
+    label: "使い方ガイド"
+    kind: "articles"
+    folder: "content/guides"
+    sort: "weight_asc"
+    fields:
+      - key: "title"
+        label: "タイトル"
+        type: "text"
+        required: true
+      - key: "description"
+        label: "概要"
+        type: "textarea"
+      - key: "weight"
+        label: "表示順"
+        type: "text"
+      - key: "extra.thumbnail"
+        label: "サムネイル画像"
+        type: "image"
+      - key: "_content"
+        label: "本文"
+        type: "markdown"
+        required: true
+
+  faq:
+    label: "よくある質問"
+    kind: "articles"
+    folder: "content/faq"
+    sort: "weight_asc"
+    fields:
+      - key: "title"
+        label: "質問文"
+        type: "text"
+        required: true
+      - key: "extra.category"
+        label: "カテゴリ"
+        type: "select"
+        options:
+          - "インストール"
+          - "録音"
+          - "文字起こし"
+          - "プライバシー"
+          - "動作環境"
+      - key: "weight"
+        label: "表示順"
+        type: "text"
+      - key: "_content"
+        label: "回答"
+        type: "markdown"
+        required: true
+
+  releases:
+    label: "リリース履歴"
+    kind: "articles"
+    folder: "content/releases"
+    sort: "date_desc"
+    fields:
+      - key: "title"
+        label: "リリース名（例: v1.0.0）"
+        type: "text"
+        required: true
+      - key: "date"
+        label: "公開日"
+        type: "date"
+        required: true
+      - key: "extra.version"
+        label: "バージョン"
+        type: "text"
+      - key: "extra.download_win_url"
+        label: "Windows ダウンロード URL"
+        type: "text"
+      - key: "extra.download_mac_url"
+        label: "macOS ダウンロード URL"
+        type: "text"
+      - key: "_content"
+        label: "変更点"
+        type: "markdown"
+        required: true
+
+  pages:
+    label: "固定ページ"
+    kind: "pages"
+    folder: "content"
+    fields:
+      - key: "title"
+        label: "タイトル"
+        type: "text"
+        required: true
+      - key: "description"
+        label: "説明文"
+        type: "textarea"
+      - key: "_content"
+        label: "本文"
+        type: "markdown"
+        required: true
+
+sitemap:
+  - id: "home"
+    label: "トップページ"
+    file: "_index.md"
+    type: "home"
+    children:
+      - id: "guides"
+        label: "使い方ガイド"
+        file: "guides/_index.md"
+        articles:
+          type: "guides"
+          folder: "content/guides"
+      - id: "faq"
+        label: "よくある質問"
+        file: "faq/_index.md"
+        articles:
+          type: "faq"
+          folder: "content/faq"
+      - id: "releases"
+        label: "リリース履歴"
+        file: "releases/_index.md"
+        articles:
+          type: "releases"
+          folder: "content/releases"
+      - id: "privacy"
+        label: "プライバシー・ライセンス"
+        file: "privacy.md"
+        type: "pages"

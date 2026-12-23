@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<div class="page-hero">
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="{{ get_url(path='@/_index.md') }}">ホーム</a>
+      {% for ancestor in page.ancestors %}
+        {% set parent = get_section(path=ancestor) %}
+        {% if parent.path != "/" %}
+          <span>/</span>
+          <a href="{{ parent.permalink }}">{{ parent.title }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="page-hero-desc">{{ page.description }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<article class="page-body">
+  <div class="container container-narrow prose">
+    {{ page.content | safe }}
+
+    {% if page.extra.download_win_url %}
+    <div class="release-downloads">
+      <a href="{{ page.extra.download_win_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        Windows 版をダウンロード
+      </a>
+      {% if page.extra.download_mac_url %}
+      <a href="{{ page.extra.download_mac_url }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        macOS 版をダウンロード
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="page-nav-back">
+      <a href="{{ get_url(path='@/_index.md') }}">← トップページへ戻る</a>
+    </div>
+  </div>
+</article>
+{% endblock content %}

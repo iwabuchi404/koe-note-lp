@@ -1,0 +1,18 @@
+base_url = "https://iwabuchi404.github.io/koe-note-lp"
+title = "KoeNote"
+description = "完全ローカル・無料で使える文字起こし会話ノート。マイク録音だけでなくオンライン通話もそのまま記録でき、普通のノート PC で日本語特化モデルが動きます。"
+default_language = "ja"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[extra]
+tagline = "完全ローカル・無料の文字起こしアプリ"
+github_url = "https://github.com/iwabuchi404/koe-note"
+releases_url = "https://github.com/iwabuchi404/koe-note/releases"
+download_win_url = "https://github.com/iwabuchi404/koe-note/releases/download/v1.0.2/KoeNote-1.0.2-portable.exe"
+latest_version = "v1.0.2"
+download_size = "約 153MB"
+os_requirement = "Windows 10 / 11（64-bit）"
+ram_requirement = "メモリ 8GB 以上推奨"
+author = "iwabuchi404"
