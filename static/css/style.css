@@ -450,7 +450,7 @@ a:hover {
 
 .proof-sample {
   background: var(--bg-deep-soft);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -1218,6 +1218,38 @@ a:hover {
 }
 
 /* Responsive */
+
+/* PCに送る（スマホ幅のみ表示。JS 不要の純粋な表示切替） */
+.send-to-pc {
+  display: none;
+}
+
+.btn-send-pc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--accent);
+  color: var(--accent-ink);
+  background: transparent;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.7em 1.2em;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.btn-send-pc:hover {
+  background: var(--accent-soft);
+}
+
+.send-to-pc-note {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .editorial-row,
@@ -1244,6 +1276,13 @@ a:hover {
 }
 
 @media (max-width: 640px) {
+  .send-to-pc {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
   .container {
     padding: 0 20px;
   }

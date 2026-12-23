@@ -26,6 +26,15 @@
           </svg>
           {{ dl_label }}
         </a>
+        <span class="send-to-pc">
+          <button type="button" class="btn btn-send-pc btn-lg" id="send-to-pc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="send-pc-label">PCに送る</span>
+          </button>
+          <span class="send-to-pc-note">Windows専用アプリです。リンクをPCに送れます</span>
+        </span>
         <a href="{{ config.extra.github_url }}" class="hero-text-link" target="_blank" rel="noopener noreferrer">
           GitHub / リリース一覧 →
         </a>

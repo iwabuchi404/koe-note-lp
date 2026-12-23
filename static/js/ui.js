@@ -69,3 +69,64 @@
     }
   });
 })();
+
+/* PCに送るボタン（スマホ幅のみ表示。外部スクリプト不使用） */
+(function () {
+  const btn = document.getElementById("send-to-pc");
+  if (!btn) return;
+
+  const SHARE_URL = "https://iwabuchi404.github.io/koe-note-lp/?utm_source=send_to_pc";
+  const label = btn.querySelector(".send-pc-label");
+  const originalLabel = label ? label.textContent : "";
+
+  function showCopied() {
+    if (!label) return;
+    label.textContent = "コピーしました";
+    btn.classList.add("copied");
+    window.setTimeout(() => {
+      label.textContent = originalLabel;
+      btn.classList.remove("copied");
+    }, 2000);
+  }
+
+  function legacyCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (e) {
+      copied = false;
+    }
+    document.body.removeChild(ta);
+    return copied;
+  }
+
+  btn.addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url: SHARE_URL });
+      } catch (e) {
+        // ユーザーが共有をキャンセルした場合は何もしない
+      }
+      return;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(SHARE_URL);
+        showCopied();
+        return;
+      } catch (e) {
+        // fall through
+      }
+    }
+    if (legacyCopy(SHARE_URL)) {
+      showCopied();
+    }
+  });
+})();
