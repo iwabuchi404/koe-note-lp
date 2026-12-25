@@ -20,7 +20,7 @@
         {{ section.extra.hero_subtitle | default(value="録音から文字起こしまで、すべて自分の PC で完結する無料デスクトップアプリ。マイク録音だけでなく、Zoom や Teams などのオンライン通話もそのまま記録できます。") }}
       </p>
       <div class="hero-cta">
-        <a href="{{ dl_url }}" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+        <a id="dl-hero" href="{{ dl_url }}" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -278,7 +278,7 @@
       <p>アカウント登録も月額課金もありません。初回に音声認識モデル（約 270MB〜）を取得すれば、以降はオフラインで使えます。</p>
     </div>
     <div class="cta-actions">
-      <a href="{{ dl_url }}" class="btn btn-light btn-lg" target="_blank" rel="noopener noreferrer">
+      <a id="dl-bottom" href="{{ dl_url }}" class="btn btn-light btn-lg" target="_blank" rel="noopener noreferrer">
         {{ dl_label }}
       </a>
       <a href="{{ get_url(path='@/guides/_index.md') }}" class="btn btn-outline-light btn-lg">

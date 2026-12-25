@@ -34,7 +34,7 @@
         </div>
         <div class="release-downloads">
           {% if item.extra.download_win_url %}
-          <a href="{{ item.extra.download_win_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+          <a id="dl-list-{{ item.slug }}" href="{{ item.extra.download_win_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
             Windows 版をダウンロード
           </a>
           {% endif %}

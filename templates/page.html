@@ -29,7 +29,7 @@
 
     {% if page.extra.download_win_url %}
     <div class="release-downloads">
-      <a href="{{ page.extra.download_win_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+      <a id="dl-detail-{{ page.slug }}" href="{{ page.extra.download_win_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
         Windows 版をダウンロード
       </a>
       {% if page.extra.download_mac_url %}
